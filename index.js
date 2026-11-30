@@ -11,6 +11,7 @@ import {
   executionClient,
   executionType,
   debugTrace,
+  proofs,
   addInterfoldReceipts,
   tor,
   consensusClient,
@@ -248,6 +249,7 @@ async function startClient(
     clientArgs.push("--executionpeerport", executionPeerPort);
     clientArgs.push("--executiontype", executionType);
     if (debugTrace) clientArgs.push("--debugtrace");
+    if (proofs) clientArgs.push("--proofs");
     clientCommand = path.join(__dirname, "ethereum_client_scripts/reth.js");
   } else if (clientName === "prysm") {
     bgConsensusPeers = await fetchBGConsensusPeers();
