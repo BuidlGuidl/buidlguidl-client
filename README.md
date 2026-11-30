@@ -64,6 +64,11 @@ Use the --debug-trace flag to also serve the debug and trace RPC namespaces on p
   node index.js --archive --debug-trace
   ```
 
+Use the --proofs flag to also give state proofs (`eth_getProof`) for the last 128 blocks. It's off by default, and Reth then only proves the newest block. A light client (Helios, Colibri) checks your node's answers against a block a few behind the newest, so without this flag it can't check anything. Reth only: Geth already does this. Proofs for older blocks cost the node more work per call.
+  ```bash
+  node index.js --proofs
+  ```
+
 &nbsp;
 &nbsp;
 
@@ -130,6 +135,9 @@ Use the --help (-h) option to see all command line options:
 
        --debug-trace                        Also serve the debug and trace RPC namespaces on port 8545 (off by default)
                                             Note: trace is reth only; these calls can be heavy
+
+       --proofs                             Also give state proofs (eth_getProof) for the last 128 blocks, so a light client can check this node (off by default)
+                                            Note: reth only; geth already does this
 
        --tor                                Also serve this node's RPC as a Tor onion service (off by default)
                                             Read-only calls + sending txs; OFAC-sanctioned addresses refused

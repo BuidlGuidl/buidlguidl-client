@@ -9,6 +9,13 @@ export function isArchiveRun(executionType, recordedType) {
   return executionType === "archive" || recordedType === "archive";
 }
 
+// How far back eth_getProof answers with --proofs. reth's own default is 0:
+// a proof for the newest block only. A light client checks a block a few
+// behind the newest, or the last finalized one (about 64 to 96 back), so it
+// gets "distance to target block exceeds maximum proof window" every time.
+// 128 is what geth keeps by default.
+export const PROOF_WINDOW_BLOCKS = 128;
+
 export function buildRethNodeArgs({
   executionType,
   recordedType,
@@ -17,6 +24,7 @@ export function buildRethNodeArgs({
   jwtPath,
   rpcApi,
   ipcPath,
+  proofs = false,
 }) {
   const archive = isArchiveRun(executionType, recordedType);
   return [
@@ -61,6 +69,9 @@ export function buildRethNodeArgs({
     "10000",
     "--rpc.max-logs-per-response",
     "10000",
+    ...(proofs
+      ? ["--rpc.eth-proof-window", String(PROOF_WINDOW_BLOCKS)]
+      : []),
     ...(archive
       ? []
       : ["--prune.bodies.pre-merge", "--prune.receipts.before", "15537394"]),

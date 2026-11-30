@@ -21,6 +21,8 @@ const executionPeerPort = argv.executionpeerport;
 const executionType = argv.executiontype;
 // Opt-in (--debug-trace): adds debug,trace to the public API list.
 const rpcApi = argv.debugtrace ? "eth,net,web3,debug,trace" : "eth,net,web3";
+// Opt-in (--proofs): eth_getProof for recent blocks, not only the newest.
+const proofs = argv.proofs === true;
 
 // Check if a different install directory was provided via the `--directory` option
 if (argv.directory) {
@@ -69,6 +71,7 @@ const execution = pty.spawn(
     datadir,
     jwtPath,
     rpcApi,
+    proofs,
     ipcPath: getExecutionIpcPath("reth", installDir),
   }),
   {

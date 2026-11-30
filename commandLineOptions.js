@@ -26,6 +26,7 @@ debugToFile(
 let executionClient = "reth";
 let executionType = "full";
 let debugTrace = false;
+let proofs = false;
 let addInterfoldReceipts = false;
 let tor = false;
 let consensusClient = "lighthouse";
@@ -62,6 +63,12 @@ function showHelp() {
   );
   console.log(
     "                                            Note: trace is reth only; these calls can be heavy\n"
+  );
+  console.log(
+    "       --proofs                             Also give state proofs (eth_getProof) for the last 128 blocks, so a light client can check this node (off by default)"
+  );
+  console.log(
+    "                                            Note: reth only; geth already does this\n"
   );
   console.log(
     "       --tor                                Also serve this node's RPC as a Tor onion service (off by default)"
@@ -137,6 +144,7 @@ function saveOptionsToFile() {
     installDir,
     owner,
     debugTrace,
+    proofs,
     tor,
   };
   fs.writeFileSync(optionsFilePath, JSON.stringify(options), "utf8");
@@ -165,6 +173,7 @@ if (fs.existsSync(optionsFilePath)) {
     installDir = options.installDir;
     owner = options.owner;
     debugTrace = options.debugTrace === true;
+    proofs = options.proofs === true;
     tor = options.tor === true;
     optionsLoaded = true;
 
@@ -226,7 +235,7 @@ if (!optionsLoaded) {
       o: "owner",
       h: "help",
     },
-    boolean: ["h", "help", "update", "archive", "debug-trace", "tor", "add-interfold-receipts"],
+    boolean: ["h", "help", "update", "archive", "debug-trace", "proofs", "tor", "add-interfold-receipts"],
     unknown: (option) => {
       console.log(`Invalid option: ${option}`);
       showHelp();
@@ -259,6 +268,10 @@ if (!optionsLoaded) {
 
   if (argv["debug-trace"]) {
     debugTrace = true;
+  }
+
+  if (argv.proofs) {
+    proofs = true;
   }
 
   if (argv.tor) {
@@ -400,6 +413,7 @@ export {
   executionClient,
   executionType,
   debugTrace,
+  proofs,
   addInterfoldReceipts,
   tor,
   consensusClient,
