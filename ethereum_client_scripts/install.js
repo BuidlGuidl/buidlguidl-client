@@ -6,7 +6,7 @@ import { installDir } from "../commandLineOptions.js";
 import { debugToFile } from "./../helpers.js";
 
 export const latestGethVer = "1.17.10";
-export const latestRethVer = "2.11.0";
+export const latestRethVer = "2.12.0";
 export const latestLighthouseVer = "8.3.3";
 
 export function installMacLinuxClient(clientName, platform) {
